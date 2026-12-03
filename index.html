@@ -10,28 +10,28 @@
 /* VOICE: 차분한 수업 도구, 학생에겐 친근하고 교사에겐 한눈에
    IDEA: 모눈 탐구 노트 — 매 차시 한 장씩 쌓이는 기록장
    PICTURE: 4칸 기록 노트와 3분 타이머 링이 곧 첫 화면
-   COLOUR and TYPE: 잉크 남색 + 흰 모눈 종이 + 형광펜 노랑 / Gothic A1 + IBM Plex Sans KR
+   COLOUR and TYPE: 하늘색 + 흰 모눈 종이 + 연노랑 메모 / Gothic A1 + IBM Plex Sans KR
    LAYOUT: 상단 띠(역할 전환) → 작업 화면, 600px 아래는 한 줄로 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6f9,#0c1522);--paper:light-dark(#fff,#132033);--ink:light-dark(#10233a,#e6edf6);
 --mute:light-dark(#5a6b80,#9aabbf);--line:light-dark(#dfe5ee,#24344b);--grid:light-dark(#eef2f8,#172539);
---navy:light-dark(#123a63,#7fb2e6);--band:#0f2f52;--hi:#ffd43b;--hiInk:#3a2c00;--ok:light-dark(#1d7a4d,#5fd49a);--warn:light-dark(#b3361f,#ff8a73)}
+--navy:light-dark(#1f78b4,#8fd0f5);--band:light-dark(#bfe6fa,#173d5a);--bandInk:light-dark(#0f2f4a,#e6f4ff);--hi:#fff1a8;--hiLine:#f2d86b;--hiInk:#4a3b00;--ok:light-dark(#1d7a4d,#5fd49a);--warn:light-dark(#b3361f,#ff8a73)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Gothic A1",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.top{background:var(--band);color:#fff;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+:focus-visible{outline:3px solid var(--hiLine);outline-offset:2px}
+.top{background:var(--band);color:var(--bandInk);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .logo{font:800 22px "Gothic A1",sans-serif;display:flex;align-items:center;gap:8px}
 .logo svg{flex:none}
 .cls{font-size:14px;opacity:.85}
 .tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.tabs a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a{color:var(--bandInk);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
 .tabs a[aria-current=page]{background:var(--hi);color:var(--hiInk)}
 .who{display:flex;align-items:center;gap:6px;font-size:14px}
-.who select{background:#ffffff1a;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:8px;min-height:44px;font-size:16px}
+.who select{background:light-dark(#ffffffb3,#ffffff1a);border:1px solid light-dark(#0f2f4a33,#ffffff40);color:var(--bandInk);border-radius:8px;padding:8px;min-height:44px;font-size:16px}
 .who select option{color:#000}
 main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 60px}
 .note{font-size:13px;color:var(--mute)}
@@ -40,7 +40,7 @@ main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 60px}
 .kicker{font-size:14px;color:var(--mute);margin-bottom:4px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;
-box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0f2f5260;padding:clamp(14px,2.4vw,26px)}
+box-shadow:0 1px 0 var(--line),0 12px 30px -18px #1f78b450;padding:clamp(14px,2.4vw,26px)}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .fld{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .fld:focus-within{border-color:var(--navy)}
@@ -48,7 +48,7 @@ box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0f2f5260;padding:clamp(14px,2.
 .fld .num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--paper);display:grid;place-items:center;font-size:13px;flex:none}
 .fld .cue{font-size:13px;color:var(--mute)}
 .fld textarea{border:0;background:transparent;resize:vertical;min-height:84px;font-size:16px;line-height:1.6;padding:4px 0;outline:none}
-.fld.hinted{border-color:var(--hi);box-shadow:0 0 0 3px #ffd43b55}
+.fld.hinted{border-color:var(--hiLine);box-shadow:0 0 0 3px #fff1a8}
 .rec{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
 .side{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -62,7 +62,7 @@ box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0f2f5260;padding:clamp(14px,2.
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.hint{border-left:5px solid var(--hi);background:light-dark(#fffbe6,#2a2610);border-radius:10px;padding:12px 14px;margin-top:10px}
+.hint{border-left:5px solid var(--hiLine);background:light-dark(#fffbe6,#2a2610);border-radius:10px;padding:12px 14px;margin-top:10px}
 .hint b{font-size:13px;color:var(--mute);font-weight:600}
 .hint p{margin:4px 0 8px;font-weight:500}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--grid);color:var(--mute);white-space:nowrap}
@@ -80,7 +80,7 @@ box-shadow:0 1px 0 var(--line),0 12px 30px -18px #0f2f5260;padding:clamp(14px,2.
 .lv{display:flex;gap:4px;margin-top:6px}.lv i{width:22px;height:8px;border-radius:4px;background:var(--grid)}.lv i.on{background:var(--navy)}
 .tl{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line)}
 .tl li{position:relative;margin-bottom:16px}
-.tl li::before{content:"";position:absolute;left:-31px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--hi);border:3px solid var(--bg)}
+.tl li::before{content:"";position:absolute;left:-31px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--hiLine);border:3px solid var(--bg)}
 .tl .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:8px}
 .tl .g div b{display:block;font-size:13px;color:var(--mute);font-weight:500}
 /* teacher */
@@ -107,7 +107,7 @@ textarea.in{width:100%;min-height:90px}
 details.set{margin-bottom:14px}details.set summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .setg label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 .foot{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -118,7 +118,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </head>
 <body>
 <header class="top">
-  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="24" rx="3" fill="#fff"/><path d="M8 9h12M8 14h12M8 19h7" stroke="#0f2f52" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="22" r="6" fill="#ffd43b"/><path d="M22 19v3l2 1.5" stroke="#3a2c00" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>탐구로그</div>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="24" rx="3" fill="#fff" stroke="#1f78b4" stroke-width="1.5"/><path d="M8 9h12M8 14h12M8 19h7" stroke="#1f78b4" stroke-width="2.2" stroke-linecap="round"/><circle cx="22" cy="22" r="6" fill="#fff1a8" stroke="#f2d86b"/><path d="M22 19v3l2 1.5" stroke="#3a2c00" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>탐구로그</div>
   <div class="who"><label for="clsSel">과목</label><select id="clsSel"></select></div>
   <nav class="tabs" aria-label="화면">
     <a href="#record" data-v="record">기록하기</a>
